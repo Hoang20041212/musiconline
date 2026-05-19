@@ -1,0 +1,180 @@
+/* ====================================================
+   FOOTER — Music Online
+   Dark theme, 4-column desktop, mobile collapse
+   ==================================================== */
+
+.site-footer {
+    width: 100%;
+    background: #101b35;
+    margin-top: 72px;
+    padding: 48px 0 130px; /* extra bottom for fixed player */
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.site-footer .footer-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+    gap: 48px;
+    align-items: start;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.site-footer .footer-column {
+    min-width: 0;
+}
+
+.site-footer .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ef476f;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+    text-decoration: none;
+}
+
+.site-footer .footer-logo i {
+    font-size: 1.05rem;
+}
+
+.site-footer .footer-desc {
+    color: #aeb6c8;
+    line-height: 1.6;
+    margin: 0 0 16px;
+    font-size: 0.92rem;
+}
+
+.site-footer .footer-title {
+    color: #ffffff;
+    font-weight: 700;
+    margin: 0 0 14px;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
+}
+
+/* Reset list styles strongly */
+.site-footer ul,
+.site-footer .footer-links {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.site-footer li,
+.site-footer .footer-links li {
+    list-style: none !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+}
+
+.site-footer li::marker {
+    content: "" !important;
+}
+
+.site-footer .footer-links a {
+    color: #aeb6c8;
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+}
+
+.site-footer .footer-links a:hover {
+    color: #ef476f;
+}
+
+.site-footer .footer-social {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.site-footer .footer-social a {
+    color: #aeb6c8;
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.site-footer .footer-social a:hover {
+    color: #fff;
+    background: #ef476f;
+    transform: translateY(-2px);
+}
+
+/* Bottom bar */
+.site-footer .footer-bottom {
+    max-width: 1200px;
+    margin: 36px auto 0;
+    padding: 20px 24px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: #aeb6c8;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.site-footer .footer-bottom span {
+    line-height: 1.5;
+}
+
+/* ===== Desktop ≥ 768px : force 4 columns ===== */
+@media (min-width: 768px) {
+    .site-footer .footer-container {
+        grid-template-columns: 1.4fr 1fr 1fr 1.4fr !important;
+        text-align: left !important;
+    }
+
+    .site-footer .footer-logo,
+    .site-footer .footer-social {
+        justify-content: flex-start !important;
+    }
+
+    .site-footer .footer-bottom {
+        flex-direction: row !important;
+        text-align: left !important;
+    }
+}
+
+/* ===== Mobile < 768px : single column ===== */
+@media (max-width: 767px) {
+    .site-footer {
+        padding: 36px 0 130px;
+    }
+
+    .site-footer .footer-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        text-align: center;
+    }
+
+    .site-footer .footer-logo,
+    .site-footer .footer-social {
+        justify-content: center;
+    }
+
+    .site-footer .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ===== Body padding for fixed player ===== */
+body.has-player {
+    padding-bottom: 0; /* footer already has padding */
+}
